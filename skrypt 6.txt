@@ -1,0 +1,17 @@
+<?php
+    $conn = new mysqli("localhost","root","","grzybobranie");
+?>
+
+$sql = "SELECT id, nazwa, potoczna FROM grzyby WHERE jadalny = 1;";
+$result = $conn->query($sql);
+-----------------------------------------------------------------------------------------------------
+$sql = "SELECT nazwa_pliku, nazwa FROM grzyby;";
+$result = $conn->query($sql);
+
+while($row = $result -> fetch_array()) {
+echo "<img src='".$row["nazwa_pliku"]."' title='".$row["nazwa"]."' alt='".$row["nazwa"]."'>";
+                }
+            ?>
+        <?php
+    $conn -> close();
+?>
